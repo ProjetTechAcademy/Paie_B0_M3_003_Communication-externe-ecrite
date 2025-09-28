@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M3_003_Communication externe écrite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-nuit: #0F172A;
+            --bleu-fonce: #1E293B;
+            --bleu-moyen: #334155;
+            --bleu-clair: #3b82f6;
+            --orange: #f97316;
+            --jaune: #eab308;
+            --rouge: #ef4444;
+            --creme: #F3EFEA;
+            --ecru: #E2E8F0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bleu-nuit);
+            color: var(--ecru);
+        }
+        .infographic-card {
+            background-color: var(--bleu-fonce);
+            border: 1px solid var(--bleu-moyen);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: var(--bleu-moyen);
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rule-box {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: var(--bleu-clair); }
+        .text-blue { color: var(--bleu-clair); }
+        .border-orange { border-color: var(--orange); }
+        .text-orange { color: var(--orange); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
+        .formula {
+            font-family: monospace;
+            background-color: var(--bleu-moyen);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: var(--creme);
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: var(--bleu-moyen);
+            color: #cbd5e1;
+            border: 1px solid var(--bleu-moyen);
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+            border-color: currentColor;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: var(--bleu-fonce);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
+        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        
+        .action-button {
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .cqqcoq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .cqqcoq-item {
+            background-color: var(--bleu-nuit);
+            padding: 1rem;
+            border-radius: 0.75rem;
+        }
+        .cqqcoq-item .title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .plan-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .plan-step .number {
+            flex-shrink: 0;
+            background-color: var(--orange);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        textarea.atelier-input {
+             width: 100%;
+             min-height: 150px;
+             background-color: var(--bleu-moyen);
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.75rem;
+             color: var(--creme);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Maîtriser la Communication Externe Écrite</h1>
+            <p class="text-lg text-slate-400 mt-2">Votre guide interactif pour des écrits professionnels percutants</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: Les Fondamentaux -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🎯</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Étape 1 : Analyser la Situation de Communication</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'analyse-pourquoi')">Les Enjeux</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'analyse-cqqcoq')">La Méthode CQQCOQ</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'analyse-quiz')">Mise en situation</button>
+                    </div>
+
+                    <div id="analyse-pourquoi" class="tab-panel active">
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Pourquoi un écrit professionnel n'est jamais anodin</h3>
+                            <p class="text-slate-300">Chaque lettre, chaque e-mail que vous envoyez engage votre image et celle de votre entreprise. Un écrit réussi n'est pas seulement un message transmis, c'est un acte qui vise un objectif précis.</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Informer :</strong> Transmettre une donnée factuelle (ex: date de livraison).</li>
+                                <li><strong>Expliquer :</strong> Clarifier une situation, un processus (ex: le fonctionnement d'une nouvelle procédure).</li>
+                                <li><strong>Convaincre :</strong> Amener votre interlocuteur à adhérer à votre point de vue (ex: une proposition commerciale).</li>
+                                <li><strong>Faire agir :</strong> Inciter votre destinataire à réaliser une action concrète (ex: régler une facture, signer un document).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="analyse-cqqcoq" class="tab-panel">
+                        <p class="text-slate-300">Avant d'écrire la moindre ligne, devenez un détective. La méthode CQQCOQ est votre meilleure alliée pour cerner tous les aspects de la situation.</p>
+                        <div class="cqqcoq-grid mt-4">
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Qui ?</span><p class="text-slate-400">À qui j'écris ? (client, fournisseur, administration...). Quel est son niveau de connaissance du sujet ?</p></div>
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Quoi ?</span><p class="text-slate-400">Quel est mon message principal ? Quel est mon objectif (informer, convaincre...) ?</p></div>
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Quand ?</span><p class="text-slate-400">Y a-t-il une urgence, un délai légal à respecter ?</p></div>
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Comment ?</span><p class="text-slate-400">Quel canal (lettre formelle, e-mail) ? Quel ton (neutre, commercial, ferme) ?</p></div>
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Où ?</span><p class="text-slate-400">Le contexte (réponse à une réclamation, première prise de contact...).</p></div>
+                            <div class="cqqcoq-item"><span class="title text-blue-300">Combien ?</span><p class="text-slate-400">Y a-t-il des données chiffrées à inclure ? Des coûts ?</p></div>
+                        </div>
+                    </div>
+                    
+                    <div id="analyse-quiz" class="tab-panel">
+                         <div class="quiz-question">
+                            <p>1. Vous devez répondre à un client mécontent suite à un retard de livraison. Quel est votre objectif principal ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-analyse" value="a"> L'informer des raisons du retard.</label>
+                                <label><input type="radio" name="q1-analyse" value="b"> Le convaincre de rester client et le faire agir (accepter une solution).</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. En utilisant le CQQCOQ pour une lettre de réclamation à un fournisseur, la question "Comment ?" vous amènera à choisir...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-analyse" value="a"> Le montant exact du préjudice.</label>
+                                <label><input type="radio" name="q2-analyse" value="b"> Un ton factuel mais ferme et un envoi par lettre recommandée.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-analyse', 'answer': 'b'},{'name': 'q2-analyse', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section 2: Rédaction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🏗️</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Étape 2 : Construire et Rédiger avec Impact</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'redac-plan')">Le Plan Chronologique</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'redac-style')">Le Style Professionnel</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'redac-atelier')">Atelier de Rédaction</button>
+                    </div>
+                    
+                    <div id="redac-plan" class="tab-panel active">
+                        <p class="text-slate-300">La structure la plus efficace pour un courrier professionnel suit la logique du temps : Passé, Présent, Futur.</p>
+                        <div class="rule-box border-orange">
+                            <div class="plan-step">
+                                <div class="number">1</div>
+                                <div><h4 class="rule-title text-orange-300">Le Passé (Introduction)</h4><p class="text-slate-300">Rappelez le contexte. Pourquoi écrivez-vous ? Faites référence à un échange précédent, une commande, un événement. <span class="italic">(Ex: "Suite à notre conversation téléphonique de ce jour...")</span></p></div>
+                            </div>
+                            <div class="plan-step">
+                                <div class="number">2</div>
+                                <div><h4 class="rule-title text-orange-300">Le Présent (Développement)</h4><p class="text-slate-300">C'est le cœur de votre message. Exposez les faits, développez votre argumentation, expliquez la situation actuelle. <span class="italic">(Ex: "Nous constatons une erreur sur la facture n°123...")</span></p></div>
+                            </div>
+                            <div class="plan-step">
+                                <div class="number">3</div>
+                                <div><h4 class="rule-title text-orange-300">Le Futur (Conclusion)</h4><p class="text-slate-300">Indiquez clairement ce que vous attendez, la solution que vous proposez, la prochaine étape. C'est l'appel à l'action. <span class="italic">(Ex: "En conséquence, nous vous demandons de bien vouloir nous faire parvenir une facture rectificative.")</span></p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="redac-style" class="tab-panel">
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">Les 5 C d'un style percutant</h3>
+                             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Clair :</strong> Une idée par phrase. Des mots simples et précis. Évitez le jargon si votre interlocuteur ne le maîtrise pas.</li>
+                                <li><strong>Concis :</strong> Allez droit au but. Supprimez les mots inutiles. Visez des phrases de 15-20 mots maximum.</li>
+                                <li><strong>Courtois :</strong> Le ton doit toujours rester professionnel, même en cas de litige. La formule de politesse est non négociable.</li>
+                                <li><strong>Constructif :</strong> Centrez votre message sur la solution, pas seulement sur le problème.</li>
+                                <li><strong>Correct :</strong> Zéro faute d'orthographe ou de grammaire. Relisez-vous systématiquement !</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <div id="redac-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Transformez le flou en clair</h3>
+                        <p class="text-slate-400 text-sm">Réécrivez la phrase suivante pour la rendre plus professionnelle, en appliquant les "5 C".</p>
+                        <div class="rule-box border-orange">
+                            <h4 class="font-semibold">Phrase à améliorer :</h4>
+                            <p class="text-sm italic text-slate-300">"Je vous écris parce qu'on a un petit problème avec les trucs que vous nous avez envoyés la dernière fois, il y en a qui sont pas bons et on est un peu embêtés, il faudrait que vous fassiez quelque chose rapidement."</p>
+                        </div>
+                        <textarea id="atelier-redac" class="atelier-input mt-4" placeholder="Votre reformulation professionnelle ici..."></textarea>
+                        <button class="action-button mt-4 bg-orange-500 hover:bg-orange-400" onclick="checkRedaction()">Voir un exemple de correction</button>
+                        <div id="redac-feedback" class="quiz-feedback mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Structure et Formalisme -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🖋️</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Étape 3 : Maîtriser le Formalisme de la Lettre</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--jaune); border-color: var(--jaune);" onclick="showPanel(event, 'form-structure')">Structure type (Norme AFNOR)</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'form-politesse')">Les Formules de Politesse</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'form-quiz')">Test final</button>
+                    </div>
+                    <div id="form-structure" class="tab-panel active">
+                         <p class="text-slate-300">Une lettre professionnelle respecte une mise en page précise qui facilite sa lecture et témoigne de votre sérieux.</p>
+                         <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Les 7 zones clés d'une lettre</h3>
+                            <ol class="list-decimal list-inside text-slate-300 space-y-1">
+                                <li><strong>Votre en-tête (Expéditeur) :</strong> Vos coordonnées, en haut à gauche.</li>
+                                <li><strong>Coordonnées du destinataire :</strong> Sous votre en-tête, à droite.</li>
+                                <li><strong>Lieu et Date :</strong> Sous les coordonnées du destinataire.</li>
+                                <li><strong>Objet :</strong> Clair et concis. (Ex: Objet : Réclamation concernant la facture N°123).</li>
+                                <li><strong>Corps de la lettre :</strong> Votre message, structuré en paragraphes (Passé, Présent, Futur).</li>
+                                <li><strong>Formule de politesse :</strong> Adaptée à votre interlocuteur.</li>
+                                <li><strong>Signature :</strong> Votre signature manuscrite, suivie de votre nom et fonction tapés.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div id="form-politesse" class="tab-panel">
+                        <p class="text-slate-300">Ne vous trompez plus ! La formule de politesse dépend de votre lien hiérarchique et de la nature de votre relation avec le destinataire.</p>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Choisir la bonne formule</h3>
+                            <ul class="list-disc list-inside text-slate-300 mt-2">
+                                <li><strong>À un supérieur hiérarchique :</strong> <span class="formula">Je vous prie d'agréer, Monsieur le Directeur, l'expression de mon profond respect.</span></li>
+                                <li><strong>À un client, un fournisseur, une administration :</strong> <span class="formula">Nous vous prions d'agréer, Madame, Monsieur, nos salutations distinguées.</span></li>
+                                <li><strong>Formule passe-partout et sûre :</strong> <span class="formula">Veuillez agréer, Madame, Monsieur, l'expression de mes sentiments distingués.</span> (Éviter "sentiments" si le contexte est un litige).</li>
+                                <li><strong>Plus cordial (si la relation le permet) :</strong> <span class="formula">Avec mes cordiales salutations,</span> ou <span class="formula">Cordialement,</span> (surtout pour les e-mails).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="form-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Dans une lettre formelle, où place-t-on la date ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-form" value="a"> En haut à gauche, sous l'expéditeur.</label>
+                                <label><input type="radio" name="q1-form" value="b"> À droite, sous les coordonnées du destinataire.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Quelle formule de politesse est la plus adaptée pour écrire à l'URSSAF ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-form" value="a"> "Bien cordialement,"</label>
+                                <label><input type="radio" name="q2-form" value="b"> "Veuillez agréer, Madame, Monsieur, nos salutations distinguées."</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="checkQuiz(this, [{'name': 'q1-form', 'answer': 'b'},{'name': 'q2-form', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = 'var(--bleu-moyen)';
+                b.style.borderColor = 'var(--bleu-moyen)';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'analyse': 'var(--bleu-clair)', 'redac': 'var(--orange)', 'form': 'var(--jaune)'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            button.style.borderColor = activeColor;
+
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkRedaction() {
+            const feedback = document.getElementById('redac-feedback');
+            feedback.innerHTML = `<strong>Exemple de correction :</strong><br>
+            Objet : Réclamation concernant notre livraison du [Date]<br><br>
+            Madame, Monsieur,<br><br>
+            Nous faisons suite à notre commande n°[Numéro] livrée le [Date].<br>
+            Après vérification, nous avons constaté que plusieurs articles sont non conformes.<br>
+            En conséquence, nous vous remercions de bien vouloir procéder à leur remplacement dans les plus brefs délais.`;
+            feedback.className = 'quiz-feedback feedback-correct';
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+                
+                if (!selectedValue) {
+                     feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
+                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     return;
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨ C\'est exactement ça.';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Référez-vous aux règles pour bien comprendre la logique.';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
